@@ -1,0 +1,75 @@
+#+TITLE: apex-ts-log (apex-log-ts-mode)
+#+AUTHOR: Tan Nguyen
+#+EMAIL: tan.nguyen.w.information@gmail.com
+
+* apex-log-ts-mode
+
+Tree-sitter based major mode for Salesforce Apex debug logs in Emacs.
+
+** Features
+
+- Syntax highlighting for Apex debug logs via tree-sitter
+- Log level filtering (DEBUG, INFO, WARN, ERROR)
+- Navigation between log entries
+- Timestamp parsing
+
+** Requirements
+
+- Emacs 29.1+ (with tree-sitter support)
+- [[https://github.com/aheber/tree-sitter-sfapex][tree-sitter-sfapex]] grammar (apex-log)
+
+** Installation
+
+*** Grammar Installation
+
+#+begin_src emacs-lisp
+(add-to-list 'treesit-language-source-alist
+             '(apex-log "https://github.com/aheber/tree-sitter-sfapex" "main" "apex-log/src"))
+(treesit-install-language-grammar 'apex-log)
+#+end_src
+
+*** Package Installation
+
+Add to your load-path:
+
+#+begin_src emacs-lisp
+(add-to-list 'load-path "/path/to/apex-ts-log")
+(require 'apex-log-ts-mode)
+#+end_src
+
+** Standalone Usage
+
+The core =apex-log-ts-mode= works independently:
+
+#+begin_src emacs-lisp
+(require 'apex-log-ts-mode)
+;; .log files with Apex log content will use apex-log-ts-mode
+#+end_src
+
+** Salesforce Integration (Optional)
+
+For org-babel log fetching from Salesforce:
+
+#+begin_src emacs-lisp
+(require 'salesforce-mode)
+
+;; Enable apex-log-ts-mode extensions
+(add-to-list 'load-path "/path/to/apex-ts-log/extensions")
+(require 'apex-log-ob)  ;; Org-babel for fetching logs
+#+end_src
+
+** Extensions
+
+| Extension | Purpose | Requires |
+|-----------+---------+----------|
+| apex-log-ob | Org-babel log fetching | salesforce-mode |
+
+** File Associations
+
+#+begin_src emacs-lisp
+(add-to-list 'auto-mode-alist '("\\.apex-log\\'" . apex-log-ts-mode))
+#+end_src
+
+** License
+
+GPL-3.0
